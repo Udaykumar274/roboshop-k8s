@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: roboshop
+data:
+  init.sql: |
+    CREATE DATABASE IF NOT EXISTS cities;
+    CREATE USER IF NOT EXISTS 'shipping'@'%' IDENTIFIED BY 'RoboShop@123';
+    GRANT ALL PRIVILEGES ON cities.* TO 'shipping'@'%';
+    FLUSH PRIVILEGES;
+
